@@ -1,0 +1,9 @@
+*
+!Dockerfile
+!requirements-api.txt
+!app/
+!app/**
+!artifacts/
+!artifacts/active_release.json
+**/__pycache__/
+**/*.pyc
