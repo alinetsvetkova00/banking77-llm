@@ -1,0 +1,5 @@
+version,run_id,registry_version,quality_gate
+baseline,4d9f67baa1c2478ba56fa23fe317e621,1,FAILED
+candidate,dc76b4a0d2f04e78a2ff9f0bfa735766,2,FAILED
+candidate_v2,e6d20b6eddfe41388edecb3cc6599de5,3,PASSED
+candidate_v2_guarded,67b9aab517aa4ae0b92873a72d929aef,3,PASSED

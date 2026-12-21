@@ -1,0 +1,19 @@
+{
+    "image": "banking77-api:1.0",
+    "health_http_status": 200,
+    "health": {
+        "status": "ok",
+        "version": "candidate_v2_guarded"
+    },
+    "predict_http_status": 200,
+    "prediction": {
+        "request_id": "a232d99d-3c2b-42a5-873e-e63a43c6923a",
+        "category": "security",
+        "status": "success",
+        "version": "candidate_v2_guarded",
+        "model": "qwen2.5:3b-instruct",
+        "latency_ms": 10609.14,
+        "input_tokens": 345,
+        "output_tokens": 10
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "total_requests": 9,
+    "successful_requests": 6,
+    "invalid_requests": 2,
+    "needs_review": 1,
+    "system_errors": 0,
+    "system_error_rate": 0.0,
+    "p95_latency_ms": 10261.72,
+    "total_input_tokens": 2423,
+    "total_output_tokens": 73
+}

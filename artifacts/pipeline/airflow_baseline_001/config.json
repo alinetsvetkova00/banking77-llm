@@ -1,0 +1,12 @@
+{
+    "version": "baseline",
+    "model": "qwen2.5:3b-instruct",
+    "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 2048,
+        "num_predict": 64
+    },
+    "eval_hash": "8cae44eb5e4f8b7f4fbe08e273cc29f44aa3739e4303e1f89c96fa3e2eff0847",
+    "gate_hash": "e845bd826ab7536759bb6e71fcca53f6392b5d70b09040d4a643d6155398b5b6"
+}

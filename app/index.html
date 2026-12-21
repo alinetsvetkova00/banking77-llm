@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banking77 — Классификация обращений</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #f1f5f9;
+    color: #172b43;
+    font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+}
+
+header {
+    background: #122b45;
+    color: white;
+    padding: 22px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header strong { font-size: 22px; }
+
+header a {
+    color: #d6e4f0;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+main {
+    max-width: 740px;
+    margin: 65px auto;
+    padding: 20px;
+}
+
+h1 { font-size: 32px; margin-top: 0; }
+
+p {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.panel {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 32px;
+    box-shadow: 0 8px 35px #122b4509;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 145px;
+    padding: 16px;
+    font: inherit;
+    line-height: 1.6;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    resize: vertical;
+    outline-color: #2563eb;
+}
+
+.counter {
+    text-align: right;
+    font-size: 12px;
+    color: #64748b;
+    margin: 7px 0 18px;
+}
+
+button {
+    width: 100%;
+    border: none;
+    background: #173c58;
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 16px;
+    cursor: pointer;
+}
+
+button:hover { background: #245474; }
+button:disabled { opacity: .6; cursor: wait; }
+
+#result {
+    border-radius: 12px;
+    padding: 22px;
+    margin-top: 24px;
+    background: #edf7f2;
+    border: 1px solid #b8dcc9;
+}
+
+#result[data-state="warning"] {
+    background: #fff7e7;
+    border-color: #ecd4a0;
+}
+
+#result[data-state="error"] {
+    background: #fff0f0;
+    border-color: #efc0c0;
+}
+
+#category { font-size: 26px; margin: 8px 0; }
+
+details { margin-top: 18px; font-size: 13px; }
+
+summary { cursor: pointer; color: #64748b; }
+
+pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: #f8fafc;
+    padding: 14px;
+    border-radius: 8px;
+}
+
+footer {
+    text-align: center;
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <strong>Banking77</strong>
+    <a href="/docs">Документация API</a>
+</header>
+
+<main>
+    <h1>Классификация обращений</h1>
+
+    <p>Определение категории банковского обращения
+       с помощью языковой модели</p>
+
+    <div class="panel">
+
+        <form id="form">
+
+            <label for="text">Обращение клиента</label>
+
+            <textarea id="text" maxlength="2000"
+                placeholder="Enter a banking support request in English..."></textarea>
+
+            <div class="counter" id="counter">0 / 2000</div>
+
+            <button id="submit" type="submit">
+                Классифицировать обращение
+            </button>
+
+        </form>
+
+        <section id="result" hidden aria-live="polite">
+
+            <small>Результат классификации</small>
+
+            <h2 id="category"></h2>
+
+            <p id="status"></p>
+
+            <details>
+                <summary>Техническая информация</summary>
+                <pre id="technical"></pre>
+            </details>
+
+        </section>
+
+    </div>
+
+    <footer id="version"></footer>
+</main>
+
+<script>
+const categories = {
+    account_identity: "Аккаунт и идентификация",
+    cards: "Банковские карты",
+    cash_atm: "Наличные и банкоматы",
+    currency_exchange: "Обмен валют",
+    fees: "Комиссии",
+    payments_refunds: "Платежи и возвраты",
+    security: "Безопасность",
+    top_ups: "Пополнение счета",
+    transfers: "Денежные переводы",
+    other: "Прочие обращения"
+};
+
+const statuses = {
+    success: "Обращение успешно классифицировано",
+    invalid_input: "Некорректное или неподходящее обращение",
+    needs_review: "Требуется дополнительная проверка",
+    model_error: "Модель временно недоступна",
+    release_unavailable: "Активная версия недоступна"
+};
+
+const form = document.getElementById("form");
+const input = document.getElementById("text");
+const button = document.getElementById("submit");
+const result = document.getElementById("result");
+
+input.addEventListener("input", () => {
+    document.getElementById("counter").textContent =
+        input.value.length + " / 2000";
+});
+
+form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    button.disabled = true;
+    input.disabled = true;
+    button.textContent = "Обработка обращения...";
+    result.hidden = true;
+
+    try {
+        const response = await fetch("/predict", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({text: input.value})
+        });
+
+        const data = await response.json();
+
+        document.getElementById("category").textContent =
+            categories[data.category] || "Результат обработки";
+
+        document.getElementById("status").textContent =
+            (statuses[data.status] || "Ошибка обработки") +
+            (data.latency_ms !== undefined
+                ? " · " + Math.round(data.latency_ms) + " мс"
+                : "");
+
+        document.getElementById("technical").textContent =
+            JSON.stringify(data, null, 2);
+
+        result.dataset.state =
+            data.status === "success" ? "success" :
+            data.status === "needs_review" ? "warning" : "error";
+
+        result.hidden = false;
+
+    } catch (error) {
+        document.getElementById("category").textContent =
+            "Сервис недоступен";
+
+        document.getElementById("status").textContent =
+            "Попробуйте повторить запрос позже";
+
+        document.getElementById("technical").textContent = "";
+        result.dataset.state = "error";
+        result.hidden = false;
+
+    } finally {
+        button.disabled = false;
+        input.disabled = false;
+        button.textContent = "Классифицировать обращение";
+    }
+});
+
+fetch("/version")
+    .then(response => response.json())
+    .then(data => {
+        if (data.model && data.version) {
+            document.getElementById("version").textContent =
+                data.model + " · " + data.version;
+        }
+    })
+    .catch(() => {});
+</script>
+
+</body>
+</html>

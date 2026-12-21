@@ -1,0 +1,3 @@
+metric,value,threshold,observations,status
+system_error_rate,0.0,0.05,9,INSUFFICIENT_DATA
+p95_latency_ms,10261.72,10000.0,7,INSUFFICIENT_DATA

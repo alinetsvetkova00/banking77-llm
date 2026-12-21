@@ -1,0 +1,15 @@
+{
+    "expected_category": "security",
+    "predicted_category": "transfers",
+    "passed": false,
+    "result": {
+        "request_id": "8288edd9-790a-4207-ad6f-255f50d92a7a",
+        "category": "transfers",
+        "status": "success",
+        "version": "candidate_v2",
+        "model": "qwen2.5:3b-instruct",
+        "latency_ms": 558.88,
+        "input_tokens": 351,
+        "output_tokens": 11
+    }
+}

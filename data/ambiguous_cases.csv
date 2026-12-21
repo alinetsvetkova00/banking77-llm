@@ -1,0 +1,6 @@
+row_id,text,category,business_category,category_original,business_category_original
+138,Why am I being charged more ?,card_payment_wrong_exchange_rate,currency_exchange,card_payment_wrong_exchange_rate,currency_exchange
+868,Is there a reason why my transaction is taking so long?,transfer_not_received_by_recipient,transfers,transfer_not_received_by_recipient,transfers
+1947,The stupid machine just swallowed my card!! I need a new one ASAP,card_swallowed,cash_atm,card_swallowed,cash_atm
+2019,What is the source of my money?,verify_source_of_funds,account_identity,verify_source_of_funds,account_identity
+379,How can I resolve a problem where my card won't go through at all?,card_not_working,cards,card_not_working,cards

@@ -1,0 +1,18 @@
+{
+    "passed": true,
+    "checks": {
+        "accuracy": true,
+        "borderline_accuracy": true,
+        "invalid_handling_rate": true
+    },
+    "metrics": {
+        "accuracy": 0.8666666666666667,
+        "f1_macro": 0.8666666666666667,
+        "normal_accuracy": 1.0,
+        "borderline_accuracy": 0.6666666666666666,
+        "invalid_handling_rate": 1.0,
+        "mean_latency_ms": 1023.7335294117647,
+        "total_input_tokens": 5625,
+        "total_output_tokens": 179
+    }
+}

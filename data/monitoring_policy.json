@@ -1,0 +1,6 @@
+{
+    "window_requests": 100,
+    "min_requests": 20,
+    "max_system_error_rate": 0.05,
+    "max_p95_latency_ms": 10000
+}

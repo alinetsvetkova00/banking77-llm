@@ -1,0 +1,6 @@
+-r requirements-ci.txt
+mlflow==3.5.1
+requests==2.34.2
+ipykernel==7.3.0
+matplotlib==3.10.9
+python-dotenv==1.2.4

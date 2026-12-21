@@ -1,0 +1,5 @@
+{
+    "accuracy": 0.8,
+    "borderline_accuracy": 0.6666666666666666,
+    "invalid_handling_rate": 1.0
+}

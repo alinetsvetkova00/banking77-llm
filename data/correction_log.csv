@@ -1,0 +1,8 @@
+row_id,text,category_original,business_category_original,category,business_category,review_status,reason
+9034,Please provide currency exchange rates,exchange_charge,fees,exchange_rate,currency_exchange,corrected_both,"Запрос обменного курса, а не комиссии"
+472,Does the fee for exchange change?,card_payment_wrong_exchange_rate,currency_exchange,exchange_charge,fees,corrected_both,Вопрос о комиссии за валютный обмен
+8229,I withdrew  money from the ATM and was overcharged.  It said nothing about an extra fee.,wrong_exchange_rate_for_cash_withdrawal,currency_exchange,cash_withdrawal_charge,fees,corrected_both,Дополнительная комиссия за снятие наличных
+1801,how to get new card?,contactless_not_working,payments_refunds,,cards,subcategory_needs_review,Получение новой карты
+1807,How can i get new card?,contactless_not_working,payments_refunds,,cards,subcategory_needs_review,Получение новой карты
+1786,how many days processing new card?,contactless_not_working,payments_refunds,,cards,subcategory_needs_review,Срок оформления новой карты
+5573,Why am I getting declines when trying to make a purchase online?,declined_transfer,transfers,,payments_refunds,subcategory_needs_review,Отклонение оплаты интернет-покупки

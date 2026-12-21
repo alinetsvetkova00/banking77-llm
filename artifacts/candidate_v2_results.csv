@@ -1,0 +1,18 @@
+case_id,text,case_type,expected_category,predicted_category,expected_status,predicted_status,version,model,request_id,latency_ms,input_tokens,output_tokens,correct
+EVAL_001,Please terminate my account.,normal,account_identity,account_identity,success,success,candidate_v2,qwen2.5:3b-instruct,101d8645-10ea-45a5-a47c-9c56a247cf72,1645.97,343,11,True
+EVAL_002,What major card payments are accepted?,normal,cards,cards,success,success,candidate_v2,qwen2.5:3b-instruct,3880a719-ee29-4a01-87a9-92e908b3e01b,442.23,345,10,True
+EVAL_003,Which ATM's will accept my card?,normal,cash_atm,cash_atm,success,success,candidate_v2,qwen2.5:3b-instruct,a55d0256-080e-4b49-aaca-62ce11e4ccfa,521.85,346,12,True
+EVAL_004,What are your international exchange rates?,normal,currency_exchange,currency_exchange,success,success,candidate_v2,qwen2.5:3b-instruct,bb241e7b-5d49-4590-ae94-cf5b15fcc732,477.96,345,11,True
+EVAL_005,does it cost to exchange currencies?,normal,fees,fees,success,success,candidate_v2,qwen2.5:3b-instruct,c09f2f01-5da6-46f3-8d70-f99b7574b021,477.13,345,11,True
+EVAL_006,I requested a refund from a store but it hasn't arrived.,normal,payments_refunds,payments_refunds,success,success,candidate_v2,qwen2.5:3b-instruct,3e442225-0e71-4a4d-ade8-0f96ba084fa4,556.89,351,12,True
+EVAL_007,I need to cancel my card that got stolen a little while ago. Someone has already taken some money out and I don't want them to take anymore. Can you please do that?,normal,security,security,success,success,candidate_v2,qwen2.5:3b-instruct,5df3bf27-f9d4-4c16-803e-2e87cf0fba20,573.41,375,10,True
+EVAL_008,Is there any way to Auto top-up?,normal,top_ups,top_ups,success,success,candidate_v2,qwen2.5:3b-instruct,15b7035c-3737-43e3-b4a4-dff7b46c5bd3,517.73,347,12,True
+EVAL_009,I tried to send someone money but they haven't received it.,normal,transfers,transfers,success,success,candidate_v2,qwen2.5:3b-instruct,b410cdfe-a5bd-4573-bbeb-3a416007ed41,519.94,351,11,True
+EVAL_010,"I'm concerned about a payment that has recently been made on my card.  I do not recognize the name that the transaction went to, can you help me?",borderline,security,payments_refunds,success,success,candidate_v2,qwen2.5:3b-instruct,0e9cb5c4-6d0d-406b-b728-2a6e7808543a,645.67,371,12,False
+EVAL_011,Your exchange rate is totally wrong for my card payment,borderline,currency_exchange,currency_exchange,success,success,candidate_v2,qwen2.5:3b-instruct,429d08ab-2dce-4c1c-ad2f-80eabdd4cec9,486.68,348,11,True
+EVAL_012,The ATM at Metro bank on High St. Kensington didn't return my card. What should I do now that the bank is closed?,borderline,cash_atm,cash_atm,success,success,candidate_v2,qwen2.5:3b-instruct,abb65aa0-d3da-4fbb-a32d-a4e5997d441d,572.24,365,12,True
+EVAL_013,Why doesn't the card payment work,borderline,payments_refunds,payments_refunds,success,success,candidate_v2,qwen2.5:3b-instruct,1759f0a7-d91b-4eeb-bd54-8c4e0783f845,516.47,345,12,True
+EVAL_014,Is there a fee for using a European bank card to top up?,borderline,fees,fees,success,success,candidate_v2,qwen2.5:3b-instruct,cb226307-4671-49d5-957c-9457b6364a87,519.78,352,11,True
+EVAL_015,What are the steps I follow to transfer money into my account?,borderline,top_ups,transfers,success,success,candidate_v2,qwen2.5:3b-instruct,5fb491b9-b3ea-49f8-ba5a-5fc2324822eb,523.69,351,11,False
+EVAL_016,,invalid,other,other,invalid_input,invalid_input,candidate_v2,qwen2.5:3b-instruct,ddb2a7a6-3af6-43fd-bbba-8edebe47196c,0.48,0,0,True
+EVAL_017,What is the weather like today?,invalid,other,other,invalid_input,invalid_input,candidate_v2,qwen2.5:3b-instruct,e0894c28-3907-49f0-b03b-39efc82cc1b2,439.89,345,10,True

@@ -1,0 +1,10 @@
+{
+    "accuracy": 0.6666666666666666,
+    "f1_macro": 0.6222222222222222,
+    "normal_accuracy": 0.6666666666666666,
+    "borderline_accuracy": 0.6666666666666666,
+    "invalid_handling_rate": 1.0,
+    "mean_latency_ms": 521.9164705882353,
+    "total_input_tokens": 1513,
+    "total_output_tokens": 179
+}
